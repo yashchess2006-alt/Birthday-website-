@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#120911" />
+  <meta name="description" content="A magical birthday surprise made especially for Shrii." />
+  <title>For Shrii — A Birthday Surprise</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="ambientCanvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="announcer" class="sr-only" aria-live="polite"></div>
+
+  <header class="topbar">
+    <div class="tiny-brand"><span class="brand-spark">✦</span> FOR SHRII</div>
+    <div class="top-actions">
+      <button id="soundToggle" class="icon-button" aria-label="Turn music on" aria-pressed="false">
+        <span class="sound-off">♪</span><span class="sound-on">♫</span>
+      </button>
+      <button id="replayButton" class="icon-button" aria-label="Restart surprise" title="Restart">↻</button>
+      <div class="page-counter"><span id="currentPage">01</span><i></i><span>13</span></div>
+    </div>
+  </header>
+
+  <main id="story" class="story">
+    <!-- 01 — INTRO -->
+    <section class="scene scene-intro active" data-page="1" aria-label="A special surprise">
+      <div class="aurora aurora-one"></div><div class="aurora aurora-two"></div>
+      <div class="intro-orbit orbit-a" aria-hidden="true">✦</div>
+      <div class="intro-orbit orbit-b" aria-hidden="true">♡</div>
+      <div class="intro-layout">
+        <div class="intro-copy reveal-stack">
+          <p class="eyebrow">A tiny universe, made just for you</p>
+          <h1>Hey, <em>special…</em></h1>
+          <p class="lead">There is something beautiful waiting for you inside this little box.</p>
+          <button class="primary-button intro-open" data-next>
+            <span>Open your surprise</span><b>→</b>
+          </button>
+          <p class="microcopy">Best experienced with a little sound ✦</p>
+        </div>
+        <div class="gift-world" aria-hidden="true">
+          <div class="gift-shadow"></div>
+          <div class="gift-box">
+            <div class="gift-lid"><span class="lid-ribbon"></span><span class="bow bow-left"></span><span class="bow bow-right"></span><span class="bow-knot"></span></div>
+            <div class="gift-body"><span class="body-ribbon"></span><span class="gift-glow"></span></div>
+          </div>
+          <div class="floating-tag">for Shrii <span>♡</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — READY -->
+    <section class="scene scene-ready" data-page="2" aria-label="Are you ready?">
+      <div class="photo-background" style="--bg:url('assets/maroon-hand-up.webp')"></div>
+      <div class="dark-vignette"></div>
+      <div class="ready-card glass-card reveal-stack">
+        <span class="card-kicker">Before we begin…</span>
+        <h2>Are you ready<br>for <em>this?</em></h2>
+        <p>One very important question. Choose wisely, beautiful.</p>
+        <div class="choice-row" id="readyChoices">
+          <button id="readyYes" class="choice yes-choice">Yes, absolutely <span>♡</span></button>
+          <button id="readyNo" class="choice no-choice">No</button>
+        </div>
+        <p id="noMessage" class="no-message" aria-live="polite">The “No” seems a little shy…</p>
+      </div>
+      <div class="portrait-credit">main character energy <span>✦</span></div>
+    </section>
+
+    <!-- 03 — CAKE -->
+    <section class="scene scene-cake" data-page="3" aria-label="Birthday cake and candles">
+      <div class="photo-background soft-focus" style="--bg:url('assets/maroon-seated.webp')"></div>
+      <div class="cake-haze"></div>
+      <div class="cake-copy reveal-stack">
+        <p class="eyebrow">Close your eyes for a second</p>
+        <h2>Make a <em>wish</em></h2>
+        <p id="cakeInstruction">Then tap below to blow out every candle.</p>
+      </div>
+      <div class="cake-world" id="cakeWorld">
+        <div class="cake-plate"></div>
+        <div class="cake-tier cake-bottom"><div class="icing-drips"></div><span class="cake-label">Shrii</span></div>
+        <div class="cake-tier cake-top"><div class="icing-drips small"></div></div>
+        <div class="candles" id="candles">
+          <div class="candle candle-1"><i class="flame"></i><b></b></div>
+          <div class="candle candle-2"><i class="flame"></i><b></b></div>
+          <div class="candle candle-3"><i class="flame"></i><b></b></div>
+          <div class="candle candle-4"><i class="flame"></i><b></b></div>
+          <div class="candle candle-5"><i class="flame"></i><b></b></div>
+        </div>
+        <div class="smoke-layer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <button id="blowButton" class="blow-button"><span class="wind-icon">〰</span><b>Blow the candles</b></button>
+      <div id="wishMade" class="wish-made">Your wish is on its way <span>✦</span></div>
+    </section>
+
+    <!-- 04 — GAMES INTRO -->
+    <section class="scene scene-explore" data-page="4" aria-label="Explore more">
+      <div class="explore-grid">
+        <div class="polaroid-stack reveal-left">
+          <div class="polaroid polaroid-back"></div>
+          <figure class="polaroid polaroid-main">
+            <img src="assets/bed-portrait.webp" alt="Shrii relaxing on a floral bed" />
+            <figcaption>soft heart, brave soul ♡</figcaption>
+          </figure>
+          <span class="tape"></span>
+        </div>
+        <div class="explore-copy reveal-stack">
+          <p class="eyebrow">The surprise has only begun</p>
+          <h2>Hey, beautiful lady…</h2>
+          <p>Do you want to explore more? Next, we play a few tiny games made entirely around your sparkle.</p>
+          <div class="game-preview-row" aria-hidden="true">
+            <span>🔨<b>Tap</b></span><span>🎈<b>Pop</b></span><span>🧩<b>Solve</b></span>
+          </div>
+          <button class="primary-button" data-next><span>I’m ready — let’s play</span><b>→</b></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 — HAMMER GAME -->
+    <section class="scene scene-hammer" data-page="5" aria-label="Cuteness meter hammer game">
+      <div class="game-heading reveal-stack">
+        <p class="eyebrow">Game 01</p>
+        <h2>Hammer the <em>cuteness meter</em></h2>
+        <p>Tap the hammer again and again. Let’s see how much cuteness this meter can handle.</p>
+      </div>
+      <div class="hammer-game" id="hammerGame">
+        <div class="meter-shell">
+          <div class="meter-scale"><span>120</span><span>90</span><span>60</span><span>30</span><span>0</span></div>
+          <div class="meter-track">
+            <div id="meterFill" class="meter-fill"></div>
+            <div id="meterNeedle" class="meter-needle"><span></span></div>
+            <div class="meter-shine"></div>
+          </div>
+          <div id="meterValue" class="meter-value">0</div>
+          <div class="meter-label">CUTENESS</div>
+        </div>
+        <button id="hammerButton" class="hammer-button" aria-label="Hit the cuteness meter">
+          <span class="hammer-emoji">🔨</span><b>TAP!</b><small><span id="tapCount">0</span> / 12</small>
+        </button>
+      </div>
+      <div id="meterBlast" class="meter-blast" aria-live="polite">
+        <div class="blast-ring"></div><div class="blast-ring ring-two"></div>
+        <p>120%</p><h3>Okay, I can’t handle<br>your cuteness, Miss! ♡</h3>
+      </div>
+      <div id="hammerReveal" class="game-photo-reveal">
+        <div class="reveal-image-wrap"><img src="assets/magazine-pink.webp" alt="Shrii on a pink birthday magazine cover" /></div>
+        <div class="reveal-caption"><span>official verdict</span><b>Too cute for the meter</b></div>
+      </div>
+    </section>
+
+    <!-- 06 — BALLOONS -->
+    <section class="scene scene-balloons" data-page="6" aria-label="Balloon message game">
+      <div class="game-heading compact reveal-stack">
+        <p class="eyebrow">Game 02</p><h2>Pop the <em>balloons</em></h2><p>Six balloons. Six tiny clues. Tap every one.</p>
+      </div>
+      <div id="balloonField" class="balloon-field">
+        <button class="balloon balloon-pink" data-word="Hey" style="--x:-2;--d:0s"><i></i><span>1</span></button>
+        <button class="balloon balloon-peach" data-word="Miss" style="--x:1;--d:.25s"><i></i><span>2</span></button>
+        <button class="balloon balloon-gold" data-word="this" style="--x:-1;--d:.5s"><i></i><span>3</span></button>
+        <button class="balloon balloon-rose" data-word="is" style="--x:2;--d:.15s"><i></i><span>4</span></button>
+        <button class="balloon balloon-lilac" data-word="for" style="--x:-2;--d:.35s"><i></i><span>5</span></button>
+        <button class="balloon balloon-cream" data-word="you" style="--x:1;--d:.6s"><i></i><span>6</span></button>
+      </div>
+      <div id="balloonWords" class="balloon-words" aria-live="polite">
+        <span data-index="0">•••</span><span data-index="1">•••</span><span data-index="2">•••</span><span data-index="3">•••</span><span data-index="4">•••</span><span data-index="5">•••</span>
+      </div>
+      <div id="balloonReveal" class="game-photo-reveal balloon-photo">
+        <div class="reveal-image-wrap"><img src="assets/pink-scrapbook.webp" alt="A pink scrapbook portrait of Shrii" /></div>
+        <div class="reveal-caption"><span>all six balloons say</span><b>Hey Miss, this is for you ♡</b></div>
+      </div>
+    </section>
+
+    <!-- 07 — PUZZLE -->
+    <section class="scene scene-puzzle" data-page="7" aria-label="Birthday photo puzzle">
+      <div class="game-heading compact reveal-stack">
+        <p class="eyebrow">Game 03</p><h2>Piece together a little <em>magic</em></h2><p>Tap a tile beside the empty space to move it.</p>
+      </div>
+      <div class="puzzle-shell">
+        <div id="puzzleBoard" class="puzzle-board" role="group" aria-label="Sliding image puzzle"></div>
+        <div class="puzzle-actions">
+          <span id="moveCount">0 moves</span>
+          <button id="puzzleHelp" class="text-button">A little magic ✦</button>
+        </div>
+      </div>
+      <div id="puzzleComplete" class="game-photo-reveal puzzle-photo">
+        <div class="reveal-image-wrap"><img src="assets/beige-birthday.webp" alt="A soft beige birthday portrait of Shrii" /></div>
+        <div class="reveal-caption"><span>every piece says</span><b>Happy Birthday, Shrii ♡</b></div>
+      </div>
+    </section>
+
+    <!-- 08 — PHOTO STORY -->
+    <section class="scene scene-gallery" data-page="8" aria-label="A message for Shrii">
+      <div class="photo-stage" style="--photo:url('assets/letter-dark.webp')">
+        <img src="assets/letter-dark.webp" alt="A heartfelt birthday letter for Shrii" />
+      </div>
+      <div class="gallery-label light"><span>01 / 05</span><p>A heart like yours deserves every beautiful thing.</p></div>
+    </section>
+
+    <!-- 09 -->
+    <section class="scene scene-gallery" data-page="9" aria-label="Birthday queen">
+      <div class="photo-stage" style="--photo:url('assets/magazine-blue.webp')">
+        <img src="assets/magazine-blue.webp" alt="Shrii in a blue saree on a birthday magazine design" />
+      </div>
+      <div class="gallery-label light"><span>02 / 05</span><p>Grace in every step. Light in every room.</p></div>
+    </section>
+
+    <!-- 10 -->
+    <section class="scene scene-gallery" data-page="10" aria-label="Twentieth birthday memory">
+      <div class="photo-stage" style="--photo:url('assets/birthday-collage.webp')">
+        <img src="assets/birthday-collage.webp" alt="Shrii’s warm twentieth birthday portrait collage" />
+      </div>
+      <div class="gallery-label"><span>03 / 05</span><p>May your day be as beautiful as your smile.</p></div>
+    </section>
+
+    <!-- 11 -->
+    <section class="scene scene-gallery" data-page="11" aria-label="Forest portrait">
+      <div class="photo-stage" style="--photo:url('assets/forest.webp')">
+        <img src="assets/forest.webp" alt="Shrii in a misty green forest" />
+      </div>
+      <div class="gallery-label light"><span>04 / 05</span><p>Keep going — your destination is wonderfully far.</p></div>
+    </section>
+
+    <!-- 12 -->
+    <section class="scene scene-gallery" data-page="12" aria-label="Birthday memory with family">
+      <div class="photo-stage landscape" style="--photo:url('assets/mirror-cake.webp')">
+        <img src="assets/mirror-cake.webp" alt="Shrii celebrating her twentieth birthday beside a cake and a child" />
+      </div>
+      <div class="gallery-label light"><span>05 / 05</span><p>The loveliest memories are the ones we hold together.</p></div>
+    </section>
+
+    <!-- 13 — FINAL QUESTIONS -->
+    <section class="scene scene-final" data-page="13" aria-label="Final birthday questions">
+      <div class="final-glow"></div>
+      <div class="final-card glass-card">
+        <div id="finalQuestions" class="final-questions">
+          <p class="eyebrow">One last tiny thing…</p>
+          <h2>Did you <em>like it?</em></h2>
+          <div class="final-choice-row">
+            <button class="final-choice" data-like="yes">Yes, I loved it ♡</button>
+            <button id="finalNo" class="final-choice subtle" data-like="no">No</button>
+          </div>
+          <div class="rating-block">
+            <p>Rate this surprise</p>
+            <div id="ratingScale" class="rating-scale" role="radiogroup" aria-label="Rate from one to ten">
+              <button role="radio" aria-checked="false" data-rating="1">1</button><button role="radio" aria-checked="false" data-rating="2">2</button><button role="radio" aria-checked="false" data-rating="3">3</button><button role="radio" aria-checked="false" data-rating="4">4</button><button role="radio" aria-checked="false" data-rating="5">5</button><button role="radio" aria-checked="false" data-rating="6">6</button><button role="radio" aria-checked="false" data-rating="7">7</button><button role="radio" aria-checked="false" data-rating="8">8</button><button role="radio" aria-checked="false" data-rating="9">9</button><button role="radio" aria-checked="false" data-rating="10">10</button>
+            </div>
+          </div>
+          <button id="sendLove" class="primary-button finish-button" disabled><span>Finish with a little magic</span><b>✦</b></button>
+        </div>
+        <div id="finalMessage" class="final-message" aria-live="polite">
+          <div class="heart-orbit"><span>♡</span><i></i><i></i><i></i></div>
+          <p class="eyebrow">And that is a wrap</p>
+          <h2>Happy 20th Birthday,<br><em>Shrii!</em></h2>
+          <p>May this year carry you closer to every dream — especially the one where your brave hands heal hearts. Keep glowing, keep believing, and always remember how deeply you are loved.</p>
+          <div class="signature">With endless love <span>♡</span></div>
+          <button id="watchAgain" class="secondary-button">Watch it again ↻</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+  <nav class="story-nav" aria-label="Story navigation">
+    <button id="prevButton" class="nav-button prev-button" aria-label="Previous page"><span>←</span><b>Previous</b></button>
+    <button id="nextButton" class="nav-button next-button" aria-label="Next page"><b>Next</b><span>→</span><i class="lock-dot"></i></button>
+  </nav>
+
+  <script src="script.js"></script>
+</body>
+</html>
